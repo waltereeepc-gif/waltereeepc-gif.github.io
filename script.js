@@ -1,4 +1,6 @@
 const progress = document.querySelector('.scroll-progress');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const finePointer = window.matchMedia('(pointer: fine)').matches;
 const updateProgress = () => {
   const max = document.documentElement.scrollHeight - window.innerHeight;
   if (progress) progress.style.width = `${max > 0 ? (window.scrollY / max) * 100 : 0}%`;
@@ -72,6 +74,10 @@ const revealObserver = 'IntersectionObserver' in window ? new IntersectionObserv
     entry.target.classList.add('is-visible');
     entry.target.querySelectorAll('[data-count]').forEach(counter => {
       const end = Number(counter.dataset.count);
+      if (reduceMotion) {
+        counter.firstChild.textContent = end;
+        return;
+      }
       const start = performance.now();
       const duration = 1000;
       const tick = now => {
@@ -90,17 +96,73 @@ document.querySelectorAll('[data-reveal]').forEach(section => {
 });
 
 const portrait = document.querySelector('.portrait-scene');
-if (portrait && window.matchMedia('(pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+if (portrait && finePointer && !reduceMotion) {
   portrait.addEventListener('pointermove', event => {
     const bounds = portrait.getBoundingClientRect();
     const x = (event.clientX - bounds.left) / bounds.width - 0.5;
     const y = (event.clientY - bounds.top) / bounds.height - 0.5;
     portrait.style.setProperty('--tilt-x', `${x * 7}deg`);
     portrait.style.setProperty('--tilt-y', `${-y * 7}deg`);
+    portrait.style.setProperty('--pointer-x', `${(x + 0.5) * 100}%`);
+    portrait.style.setProperty('--pointer-y', `${(y + 0.5) * 100}%`);
+    portrait.style.setProperty('--tag-x', `${x * 13}px`);
+    portrait.style.setProperty('--tag-y', `${y * 10}px`);
+    portrait.style.setProperty('--note-x', `${x * -7}px`);
+    portrait.style.setProperty('--note-y', `${y * -5}px`);
+    portrait.style.setProperty('--spark-x', `${x * -12}px`);
+    portrait.style.setProperty('--spark-y', `${y * -12}px`);
   });
   portrait.addEventListener('pointerleave', () => {
     portrait.style.setProperty('--tilt-x', '0deg');
     portrait.style.setProperty('--tilt-y', '0deg');
+  });
+}
+
+if (!reduceMotion && 'IntersectionObserver' in window) {
+  const entranceObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('motion-visible');
+      entranceObserver.unobserve(entry.target);
+    });
+  }, { threshold: 0.16, rootMargin: '0px 0px -5% 0px' });
+  const entranceTargets = document.querySelectorAll(
+    '.intro-content > *, .stat-row > div, .timeline-item, .highlight-card, .skill-card, .quality-cloud span, .education-item, .education-certs, .contact-top, .contact h2, .contact-grid > *'
+  );
+  entranceTargets.forEach((element, index) => {
+    element.classList.add('motion-reveal');
+    element.style.setProperty('--motion-delay', `${(index % 5) * 75}ms`);
+    entranceObserver.observe(element);
+  });
+}
+
+if (finePointer && !reduceMotion) {
+  document.querySelectorAll('.highlight-card, .skill-card').forEach(card => {
+    card.addEventListener('pointermove', event => {
+      const bounds = card.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+      const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+      card.style.setProperty('--spot-x', `${(x + 0.5) * 100}%`);
+      card.style.setProperty('--spot-y', `${(y + 0.5) * 100}%`);
+      card.style.setProperty('--tilt-x', `${-y * 3.2}deg`);
+      card.style.setProperty('--tilt-y', `${x * 3.2}deg`);
+    });
+    card.addEventListener('pointerleave', () => {
+      card.style.setProperty('--tilt-x', '0deg');
+      card.style.setProperty('--tilt-y', '0deg');
+    });
+  });
+
+  document.querySelectorAll('.magnetic-button').forEach(button => {
+    button.addEventListener('pointermove', event => {
+      const bounds = button.getBoundingClientRect();
+      button.style.setProperty('--mag-x', `${((event.clientX - bounds.left) / bounds.width - 0.5) * 7}px`);
+      button.style.setProperty('--mag-y', `${((event.clientY - bounds.top) / bounds.height - 0.5) * 7}px`);
+    });
+    button.addEventListener('pointerleave', () => {
+      button.style.setProperty('--mag-x', '0px');
+      button.style.setProperty('--mag-y', '0px');
+    });
   });
 }
 
