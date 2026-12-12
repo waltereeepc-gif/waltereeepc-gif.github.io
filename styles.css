@@ -28,3 +28,29 @@
 .form-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}.contact-form button:disabled{opacity:.68;cursor:wait}.form-note a{color:inherit;text-underline-offset:3px}.form-note a:hover{opacity:.7}
 @media(max-width:720px){.education{grid-template-columns:minmax(0,1fr);width:100%;min-width:0;gap:16px}.education-top,.education-list,.education-certs,.education-languages{width:100%;max-width:100%;min-width:0;box-sizing:border-box}.education-list{grid-template-columns:minmax(0,1fr);gap:12px}.education-item{min-width:0;flex-direction:column;gap:8px;padding:14px;border:1px solid rgba(29,37,34,.16);border-radius:8px;background:rgba(255,255,255,.25)}.education-item p{min-width:0;overflow-wrap:anywhere;font-size:12px}.education-certs{grid-template-columns:minmax(0,1fr);gap:9px;padding:15px 14px;border:1px solid rgba(29,37,34,.16);border-radius:8px}.education-certs p{overflow-wrap:anywhere;font-size:11px;line-height:1.75}.education-languages{display:block;overflow-wrap:anywhere;line-height:1.8}}
 @media(max-width:720px){.skills .education{display:flex!important;flex-direction:column;align-items:stretch;gap:14px;margin-top:32px;padding:20px 0 0}.skills .education>*{position:static!important;grid-column:auto!important;grid-row:auto!important;width:100%!important;min-width:0!important;max-width:100%!important;height:auto!important;min-height:0!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box}.skills .education-top h3{font-size:clamp(25px,7vw,30px);overflow-wrap:anywhere}.skills .education-list{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px}.skills .education-item{display:grid!important;grid-template-columns:minmax(0,1fr)!important;justify-items:start;align-items:start;gap:8px;padding:14px;border:1px solid rgba(29,37,34,.18);border-radius:8px;background:rgba(255,255,255,.28)}.skills .education-item>.education-level,.skills .education-certs>.education-level{display:inline-flex;max-width:100%;white-space:normal;overflow-wrap:anywhere}.skills .education-item p,.skills .education-certs p{width:100%;min-width:0;max-width:100%;margin:0;white-space:normal;overflow-wrap:anywhere;word-break:normal}.skills .education-certs{display:grid!important;grid-template-columns:minmax(0,1fr)!important;align-items:start;gap:9px;padding:14px;border:1px solid rgba(29,37,34,.18);border-radius:8px}.skills .education-languages{display:block;white-space:normal;overflow-wrap:anywhere;line-height:1.8}.skills .education-certs i,.skills .education-languages i{padding-inline:3px}}
+/* Fiches de réalisations interactives */
+.highlights{padding-top:96px;padding-bottom:100px;border-top:1px solid var(--line)}
+.highlights .section-heading{margin-bottom:38px}
+.highlights .section-heading h2 span{color:#d27856}
+.highlight-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.highlight-card{border-radius:4px;overflow:hidden;box-shadow:0 6px 0 rgba(23,35,31,.1);transition:transform .28s ease,box-shadow .28s ease}
+.highlight-card:hover{transform:translateY(-5px);box-shadow:0 13px 28px rgba(23,35,31,.12)}
+.highlight-card-green{background:#d8eca0}.highlight-card-blue{background:#d4e0ef}.highlight-card-orange{background:#f0d1bf}
+.highlight-card summary{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-height:260px;padding:24px;cursor:pointer;list-style:none}
+.highlight-card summary::-webkit-details-marker{display:none}
+.highlight-card summary:focus-visible{outline:3px solid var(--ink);outline-offset:-6px;border-radius:4px}
+.highlight-number,.highlight-detail>span{font:9px var(--mono);letter-spacing:.08em;color:#56625a}
+.highlight-symbol{position:absolute;top:17px;right:22px;font-size:26px;line-height:1;transition:transform .25s ease}
+.highlight-card[open] .highlight-symbol{transform:rotate(45deg)}
+.highlight-card h3{max-width:275px;margin:39px 0 10px;font:650 clamp(23px,2.4vw,30px)/1.08 var(--display);letter-spacing:-.05em}
+.highlight-card summary>p{max-width:310px;margin:0 0 25px;color:#4f5952;font-size:12px;line-height:1.7}
+.highlight-hint{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:auto;padding-top:13px;border-top:1px solid rgba(29,37,34,.2);font:8px var(--mono);letter-spacing:.1em;color:#4f5952}
+.highlight-hint span{font-size:15px}
+.highlight-detail{display:grid;gap:7px;padding:0 24px 23px;border-top:1px solid rgba(29,37,34,.2)}
+.highlight-detail>span{margin-top:14px}
+.highlight-detail>p{margin:0;color:#313a34;font-size:12px;line-height:1.7}
+@media(max-width:850px){.highlight-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.highlight-card:last-child{grid-column:1/-1}.highlight-card:last-child summary{min-height:220px}}
+@media(max-width:720px){.highlights{padding-top:74px;padding-bottom:78px}.highlights .section-heading{align-items:flex-start;gap:12px}.highlights .section-heading h2{font-size:39px}.highlights .section-side-note{font-size:9px}.highlight-grid{grid-template-columns:minmax(0,1fr);gap:10px}.highlight-card:last-child{grid-column:auto}.highlight-card summary,.highlight-card:last-child summary{min-height:225px;padding:22px}.highlight-card h3{font-size:28px}.highlight-detail{padding:0 22px 22px}}
+@media(prefers-reduced-motion:reduce){.highlight-card,.highlight-symbol{transition:none!important}.highlight-card:hover{transform:none}}
+
+@media(prefers-reduced-motion:reduce){.highlight-card,.highlight-symbol{transition:none!important}.highlight-card:hover{transform:none!important}}

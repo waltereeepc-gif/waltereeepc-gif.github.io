@@ -13,4 +13,4 @@ Ouvrir `index.html` dans un navigateur. Les polices personnalisées sont chargé
 3. Dans les réglages du dépôt, activer **Pages** avec la branche principale et le dossier `/ (root)`.
 4. Le site sera disponible à l’adresse `https://waltereeepc-gif.github.io` après sa publication.
 
-Le site ne nécessite aucun serveur. Le jazz est désactivé au départ et s’active uniquement si le visiteur clique sur « Jazz ». Le formulaire de contact prépare un e-mail dans son application de messagerie ; il n’envoie rien automatiquement. Les coordonnées, diplômes et certifications proviennent du CV 2027 fourni.
+Le site ne nécessite aucun serveur. Le jazz est désactivé au départ et s’active uniquement si le visiteur clique sur « Jazz ». Le formulaire envoie les messages à Sébastien via FormSubmit ; les coordonnées saisies transitent par ce service, dont la page de confidentialité est indiquée dans le formulaire. Le premier envoi peut nécessiter la confirmation de l’adresse de réception. Les coordonnées, diplômes et certifications proviennent du CV 2027 fourni.
