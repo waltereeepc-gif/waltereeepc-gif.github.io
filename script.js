@@ -105,10 +105,37 @@ if (portrait && window.matchMedia('(pointer: fine)').matches && !window.matchMed
 }
 
 const form = document.querySelector('#contact-form');
-form.addEventListener('submit', event => {
+form.addEventListener('submit', async event => {
   event.preventDefault();
-  const data = new FormData(form);
-  const subject = `Prise de contact — ${data.get('name')}`;
-  const body = `Bonjour Sébastien,\n\n${data.get('message')}\n\n${data.get('name')}\n${data.get('email')}`;
-  window.location.href = `mailto:walter.eeepc@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  if (!form.reportValidity()) return;
+
+  const submitButton = form.querySelector('button[type="submit"]');
+  const submitLabel = submitButton.querySelector('.form-submit-label');
+  const status = document.querySelector('#form-status');
+  const payload = Object.fromEntries(new FormData(form).entries());
+  payload._subject = `Message portfolio — ${payload.name}`;
+  payload._replyto = payload.email;
+
+  submitButton.disabled = true;
+  submitLabel.textContent = 'Envoi en cours…';
+  status.textContent = 'Envoi en cours…';
+
+  try {
+    const response = await fetch('https://formsubmit.co/ajax/walter.eeepc@gmail.com', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const result = await response.json();
+    if (!response.ok || String(result.success).toLowerCase() !== 'true') {
+      throw new Error('La soumission a échoué.');
+    }
+    form.reset();
+    status.textContent = 'Message envoyé, merci ! Sébastien pourra vous répondre à l’adresse indiquée.';
+  } catch {
+    status.textContent = 'L’envoi n’a pas abouti. Réessayez ou écrivez directement à walter.eeepc@gmail.com.';
+  } finally {
+    submitButton.disabled = false;
+    submitLabel.textContent = 'Envoyer mon message';
+  }
 });
