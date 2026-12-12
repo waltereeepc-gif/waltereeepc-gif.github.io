@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{const saved=localStorage.getItem('sw-motion');document.documentElement.dataset.motion=saved||(matchMedia('(prefers-reduced-motion: reduce)').matches?'reduced':'full')}catch{document.documentElement.dataset.motion=matchMedia('(prefers-reduced-motion: reduce)').matches?'reduced':'full'}</script>
   <meta name="theme-color" content="#10211e">
   <meta name="description" content="Sébastien Walter accompagne le développement commercial B2B grâce à la vente-conseil, aux solutions digitales et techniques. Plus de 20 ans d’expérience, basé à Bayonne.">
   <title>Sébastien Walter — Créer du mouvement, obtenir des résultats</title>
@@ -23,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=flash-story-v4">
+  <link rel="stylesheet" href="styles.css?v=flash-story-v5">
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -32,6 +33,7 @@
     <a class="wordmark" href="#accueil" aria-label="Sébastien Walter, accueil"><span class="brand-mark">SW<span>.</span></span><span class="wordmark-label">PORTFOLIO<br>2027 / FR</span></a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Ouvrir le menu"><span></span><span></span></button>
     <nav id="main-nav" class="nav-links" aria-label="Navigation principale"><a href="#profil">Vision</a><a href="#parcours">Expérience</a><a href="#savoir-faire">Compétences</a><a class="nav-contact" href="#contact">On échange <span>↗</span></a></nav>
+    <button class="motion-toggle" type="button" aria-pressed="false" aria-label="Activer les animations"><span class="motion-symbol" aria-hidden="true">✳</span><span class="motion-label">ANIMATIONS OFF</span></button>
     <button class="sound-toggle" type="button" aria-pressed="false" aria-label="Lancer le jazz"><span class="sound-icon" aria-hidden="true">♫</span><span class="sound-label">JAZZ OFF</span><span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
   </header>
   <main>

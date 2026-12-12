@@ -1,6 +1,14 @@
 const progress = document.querySelector('.scroll-progress');
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduceMotion = () => document.documentElement.dataset.motion === 'reduced';
 const finePointer = window.matchMedia('(pointer: fine)').matches;
+const motionToggle = document.querySelector('.motion-toggle');
+const syncMotionToggle = () => {
+  const enabled = !reduceMotion();
+  motionToggle.setAttribute('aria-pressed', String(enabled));
+  motionToggle.setAttribute('aria-label', enabled ? 'Désactiver les animations' : 'Activer les animations');
+  motionToggle.querySelector('.motion-label').textContent = enabled ? 'ANIMATIONS ON' : 'ANIMATIONS OFF';
+};
+syncMotionToggle();
 const updateProgress = () => {
   const max = document.documentElement.scrollHeight - window.innerHeight;
   if (progress) progress.style.width = `${max > 0 ? (window.scrollY / max) * 100 : 0}%`;
@@ -71,12 +79,19 @@ let storyPausedByUser = false;
 const visibleStories = () => Array.from(jobs).filter(job => !job.classList.contains('is-hidden'));
 const resetStoryTimer = () => {
   window.clearTimeout(storyAutoTimer);
-  if (reduceMotion || !finePointer || !window.matchMedia('(min-width: 721px)').matches || !storyInView || storyPausedByUser || !journey.classList.contains('is-carousel') || document.hidden) return;
+  if (reduceMotion() || !finePointer || !window.matchMedia('(min-width: 721px)').matches || !storyInView || storyPausedByUser || !journey.classList.contains('is-carousel') || document.hidden) return;
   storyAutoTimer = window.setTimeout(() => {
     setActiveStory(activeStoryIndex + 1);
     resetStoryTimer();
   }, 6200);
 };
+
+motionToggle.addEventListener('click', () => {
+  document.documentElement.dataset.motion = reduceMotion() ? 'full' : 'reduced';
+  try { localStorage.setItem('sw-motion', document.documentElement.dataset.motion); } catch {}
+  syncMotionToggle();
+  resetStoryTimer();
+});
 
 function setActiveStory(nextIndex) {
   const stories = visibleStories();
@@ -188,7 +203,7 @@ const revealObserver = 'IntersectionObserver' in window ? new IntersectionObserv
     entry.target.classList.add('is-visible');
     entry.target.querySelectorAll('[data-count]').forEach(counter => {
       const end = Number(counter.dataset.count);
-      if (reduceMotion) {
+      if (reduceMotion()) {
         counter.firstChild.textContent = end;
         return;
       }
@@ -210,8 +225,9 @@ document.querySelectorAll('[data-reveal]').forEach(section => {
 });
 
 const portrait = document.querySelector('.portrait-scene');
-if (portrait && finePointer && !reduceMotion) {
+if (portrait && finePointer) {
   portrait.addEventListener('pointermove', event => {
+    if (reduceMotion()) return;
     const bounds = portrait.getBoundingClientRect();
     const x = (event.clientX - bounds.left) / bounds.width - 0.5;
     const y = (event.clientY - bounds.top) / bounds.height - 0.5;
@@ -233,8 +249,9 @@ if (portrait && finePointer && !reduceMotion) {
 }
 
 const hero = document.querySelector('.hero');
-if (hero && finePointer && !reduceMotion) {
+if (hero && finePointer) {
   hero.addEventListener('pointermove', event => {
+    if (reduceMotion()) return;
     const bounds = hero.getBoundingClientRect();
     hero.style.setProperty('--hero-glow-x', `${((event.clientX - bounds.left) / bounds.width) * 100}%`);
     hero.style.setProperty('--hero-glow-y', `${((event.clientY - bounds.top) / bounds.height) * 100}%`);
@@ -245,10 +262,11 @@ if (hero && finePointer && !reduceMotion) {
   });
 }
 
-if (hero && !reduceMotion) {
+if (hero) {
   let heroScrollFrame = 0;
   const updateHeroDepth = () => {
     heroScrollFrame = 0;
+    if (reduceMotion()) return;
     const bounds = hero.getBoundingClientRect();
     const progress = Math.min(1, Math.max(0, -bounds.top / bounds.height));
     hero.style.setProperty('--hero-drift', `${progress * 28}px`);
@@ -260,7 +278,7 @@ if (hero && !reduceMotion) {
   }, { passive: true });
 }
 
-if (!reduceMotion && 'IntersectionObserver' in window) {
+if ('IntersectionObserver' in window) {
   const entranceObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (!entry.isIntersecting) return;
@@ -278,9 +296,10 @@ if (!reduceMotion && 'IntersectionObserver' in window) {
   });
 }
 
-if (finePointer && !reduceMotion) {
+if (finePointer) {
   document.querySelectorAll('.highlight-card, .skill-card').forEach(card => {
     card.addEventListener('pointermove', event => {
+      if (reduceMotion()) return;
       const bounds = card.getBoundingClientRect();
       const x = (event.clientX - bounds.left) / bounds.width - 0.5;
       const y = (event.clientY - bounds.top) / bounds.height - 0.5;
@@ -297,6 +316,7 @@ if (finePointer && !reduceMotion) {
 
   document.querySelectorAll('.magnetic-button').forEach(button => {
     button.addEventListener('pointermove', event => {
+      if (reduceMotion()) return;
       const bounds = button.getBoundingClientRect();
       button.style.setProperty('--mag-x', `${((event.clientX - bounds.left) / bounds.width - 0.5) * 7}px`);
       button.style.setProperty('--mag-y', `${((event.clientY - bounds.top) / bounds.height - 0.5) * 7}px`);
